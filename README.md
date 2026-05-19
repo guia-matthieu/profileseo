@@ -11,7 +11,7 @@
 
 1. **You install a Chrome extension.** It scrapes your public Malt profile and your private Malt freelancer dashboard stats — only when you're on those pages, with your normal Malt login.
 2. **The data is saved in your browser** (`chrome.storage.local`). It never leaves your machine. There is no ProfileSEO backend.
-3. **A companion static site reads that data** and renders a deterministic 9-pillar SEO audit (Emmanuel Bismuth's "Optimiser son profil Malt" framework) with concrete recommendations per pillar.
+3. **A companion static site reads that data** and renders a deterministic 9-pillar SEO audit with concrete recommendations per pillar — the 9 axes that drive how Malt's search ranks freelance profiles.
 4. **You can export your profile + audit as Markdown, CSV, or JSON.** The Markdown is designed to be pasted into ChatGPT, Claude, or Gemini with a one-line prompt: *"rewrite my Malt profile headline and bio to maximize search visibility, keeping my voice."*
 
 ## Why
@@ -23,7 +23,7 @@ Generic LinkedIn advice is everywhere. But nobody hands you *your own profile da
 ```
 ├── extension/        Chrome MV3 extension (content scripts + popup + service worker)
 ├── app/              Static Next.js 16 site that reads chrome.storage / localStorage
-├── lib/scoring/      Deterministic Bismuth 9-pillar scoring (pure functions, no LLM)
+├── lib/scoring/      Deterministic 9-pillar SEO scoring (pure functions, no LLM)
 ├── lib/client/       localStorage layer + MD/CSV/JSON export functions
 └── components/       Shared UI (sidebar, empty state)
 ```
@@ -54,9 +54,9 @@ npm run build        # produces a static `out/` directory
 # Serve `out/` with any static webserver (Caddy, Nginx, S3, Vercel, Netlify…).
 ```
 
-## Bismuth 9-Pillar Audit
+## 9-Pillar SEO Audit
 
-The scoring engine evaluates your profile against the 9 pillars from Emmanuel Bismuth's *Optimiser son profil Malt* bootcamp:
+The scoring engine evaluates your profile against the 9 axes that drive how Malt's search surfaces freelance profiles:
 
 1. Validated company + availability *(manual check)*
 2. Full name + visual consistency

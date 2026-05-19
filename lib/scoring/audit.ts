@@ -1,8 +1,7 @@
-// Deterministic Bismuth 9-pillar scoring. Pure functions, no LLM, no network.
+// Deterministic 9-pillar SEO audit. Pure functions, no LLM, no network.
 //
-// Source framework: Emmanuel Bismuth's "Optimiser son profil Malt" bootcamp.
 // Each pillar produces a 0-5 score from observable signals in the scraped
-// profile. Pillars that can't be verified from the scrape are flagged
+// profile. Pillars that can't be verified from the public scrape are flagged
 // `manual: true` and scored conservatively (3/5) until the user confirms.
 
 import type { StoredProfile } from "@/lib/client/storage";

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { toMarkdown, toCSV, toJSON } from "@/lib/client/export";
-import { scoreProfile } from "@/lib/scoring/bismuth";
+import { scoreProfile } from "@/lib/scoring/audit";
 import type { StoredProfile, StoredStats } from "@/lib/client/storage";
 
 const profile: StoredProfile = {
@@ -67,7 +67,7 @@ describe("toCSV", () => {
     const csv = toCSV(profile, scoreProfile(profile), stats);
     expect(csv).toMatch(/^# Profile$/m);
     expect(csv).toMatch(/^# Skills$/m);
-    expect(csv).toMatch(/^# Bismuth Score$/m);
+    expect(csv).toMatch(/^# 9-Pillar SEO Score$/m);
   });
 });
 

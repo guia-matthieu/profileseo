@@ -57,49 +57,77 @@
     const respTimeMatch = doc.body.textContent.match(/Temps de réponse\s*(\S+)/);
     if (respTimeMatch) profileData.responseTime = respTimeMatch[1];
 
-    // Bio
+    // Bio — Malt frequently injects notification banners (e.g. "Vous avez
+    // gagné N points Super Malter") above the actual bio. Reject those, then
+    // pick the longest plausible paragraph in the section.
+    const isLikelyBioNoise = (t) => {
+      if (!t || t.length < 60) return true;
+      const noise = [
+        "Super Malter",
+        "Vous avez gagné",
+        "points",
+        "Disponibilité confirmée",
+        "Recommandation externe",
+        "Taux de réponse",
+        "Temps de réponse",
+      ];
+      return noise.some((n) => t.includes(n)) && t.length < 250;
+    };
     const bioSection = Array.from(doc.querySelectorAll("section, div")).find(
       (el) =>
         el.textContent.includes("en quelques mots") ||
         el.textContent.includes("À propos")
     );
     if (bioSection) {
-      const bioText = bioSection.querySelector("p, [class*='description']");
-      if (bioText) {
-        profileData.bio = bioText.textContent.trim().slice(0, 3000);
+      const candidates = Array.from(
+        bioSection.querySelectorAll("p, [class*='description'], [class*='bio']")
+      )
+        .map((el) => el.textContent.trim())
+        .filter((t) => !isLikelyBioNoise(t))
+        .sort((a, b) => b.length - a.length);
+      if (candidates[0]) {
+        profileData.bio = candidates[0].slice(0, 3000);
       } else {
         const fullText = bioSection.textContent.trim();
         const headingEnd = fullText.indexOf("\n");
-        if (headingEnd > 0) {
-          profileData.bio = fullText.slice(headingEnd).trim().slice(0, 3000);
+        const fallback =
+          headingEnd > 0 ? fullText.slice(headingEnd).trim() : "";
+        if (fallback && !isLikelyBioNoise(fallback)) {
+          profileData.bio = fallback.slice(0, 3000);
         }
       }
     }
 
-    // Skills
-    const skillEls = doc.querySelectorAll(
-      '[class*="skill"] a, [class*="competenc"] a, [class*="tag"] a, [data-testid*="skill"]'
+    // Skills — collect candidates from both primary selectors and the
+    // "Compétences clés" section, then filter + dedupe. The primary selectors
+    // can match overlapping nodes (and sometimes a parent whose textContent
+    // is a concatenation of every skill), so a single shape (length window +
+    // Set dedup) is applied uniformly.
+    const skillCandidates = [];
+    doc
+      .querySelectorAll(
+        '[class*="skill"] a, [class*="competenc"] a, [class*="tag"] a, [data-testid*="skill"]'
+      )
+      .forEach((el) => skillCandidates.push(el.textContent.trim()));
+    const skillSection = Array.from(doc.querySelectorAll("section, div")).find(
+      (el) => el.textContent.includes("Compétences clés")
     );
-    if (skillEls.length > 0) {
-      profileData.skills = Array.from(skillEls).map((el) => el.textContent.trim());
+    if (skillSection) {
+      skillSection
+        .querySelectorAll("span, a, li")
+        .forEach((el) => skillCandidates.push(el.textContent.trim()));
     }
-    if (!profileData.skills || profileData.skills.length === 0) {
-      const skillSection = Array.from(doc.querySelectorAll("section, div")).find(
-        (el) => el.textContent.includes("Compétences clés")
-      );
-      if (skillSection) {
-        const tags = skillSection.querySelectorAll("span, a, li");
-        profileData.skills = Array.from(tags)
-          .map((el) => el.textContent.trim())
-          .filter(
-            (t) =>
-              t.length > 1 &&
-              t.length < 60 &&
-              !t.includes("Compétences") &&
-              !t.includes("Afficher")
-          );
-      }
-    }
+    const isSkillCandidate = (t) =>
+      t &&
+      t.length > 1 &&
+      t.length < 60 &&
+      !t.includes("\n") &&
+      !t.includes("Compétences") &&
+      !t.includes("Afficher") &&
+      !/^\d+$/.test(t);
+    profileData.skills = Array.from(
+      new Set(skillCandidates.filter(isSkillCandidate))
+    );
 
     // Domains of expertise
     const domainSection = Array.from(doc.querySelectorAll("section, div")).find(

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { profileStore, statsStore, type StoredProfile, type StoredStats } from "@/lib/client/storage";
-import { scoreProfile } from "@/lib/scoring/bismuth";
+import { scoreProfile } from "@/lib/scoring/audit";
 import { EmptyState } from "@/components/empty-state";
 
 const GRADE_COLOR: Record<string, string> = {
@@ -53,7 +53,7 @@ export default function OverviewPage() {
           </div>
           <div>
             <p className="text-3xl font-bold">{score.overall} / 100</p>
-            <p className="text-sm text-[#6b7280]">Bismuth 9-pillar SEO audit</p>
+            <p className="text-sm text-[#6b7280]">9-pillar SEO audit</p>
           </div>
           <Link
             href="/dashboard/export"

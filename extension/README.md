@@ -1,6 +1,6 @@
 # ProfileSEO Chrome Extension v2.0.0
 
-Free, local-only Chrome extension. Scrapes your Malt freelance profile and dashboard stats and writes them to `chrome.storage.local`. The companion site at [profileseo.fr](https://profileseo.fr) reads the same data and renders a Bismuth 9-pillar audit + Markdown/CSV/JSON exports.
+Free, local-only Chrome extension. Scrapes your Malt freelance profile and dashboard stats and writes them to `chrome.storage.local`. The companion site at [profileseo.fr](https://profileseo.fr) reads the same data and renders a 9-pillar SEO audit + Markdown/CSV/JSON exports.
 
 **No backend. No signup. No API key. No tracking inside the extension.**
 

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { scoreProfile } from "@/lib/scoring/bismuth";
+import { scoreProfile } from "@/lib/scoring/audit";
 import type { StoredProfile } from "@/lib/client/storage";
 
 const baseProfile: StoredProfile = {

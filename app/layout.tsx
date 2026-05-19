@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s · ProfileSEO",
   },
   description:
-    "Extension Chrome open-source. Audit Bismuth 9 piliers, export Markdown/CSV/JSON pour ChatGPT, Claude ou Gemini. Pas d'inscription, pas de serveur, MIT.",
+    "Extension Chrome open-source. Audit SEO 9 piliers, export Markdown/CSV/JSON pour ChatGPT, Claude ou Gemini. Pas d'inscription, pas de serveur, MIT. Construit par Guia pour les freelances qui veulent vraiment passer à l'IA.",
 };
 
 export default function RootLayout({

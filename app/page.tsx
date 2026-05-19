@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "ProfileSEO — Audit SEO gratuit + export LLM pour ton profil Malt",
   description:
-    "Extension Chrome open-source. Audit Bismuth 9 piliers, export Markdown/CSV/JSON pour ChatGPT, Claude ou Gemini. Pas d'inscription, pas de serveur, MIT.",
+    "Extension Chrome open-source. Audit SEO 9 piliers, export Markdown/CSV/JSON pour ChatGPT, Claude ou Gemini. Pas d'inscription, pas de serveur, MIT. Par Guia, pour les freelances qui veulent vraiment passer à l'IA.",
   openGraph: {
     title: "ProfileSEO — Audit gratuit pour ton profil Malt",
     description:
@@ -53,7 +53,7 @@ export default function LandingPage() {
         </h1>
         <p className="text-lg text-[#6b7280] max-w-xl mx-auto mb-10 leading-relaxed">
           Une extension Chrome scrape ton profil + tes stats, génère un audit
-          déterministe sur les 9 piliers de Bismuth, et exporte tout en
+          déterministe sur 9 piliers de visibilité, et exporte tout en
           Markdown. Tu colles dans ChatGPT, Claude ou Gemini, tu demandes une
           réécriture. Aucune donnée ne quitte ton navigateur.
         </p>
@@ -81,8 +81,8 @@ export default function LandingPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
           <FeatureCard
             icon="🎯"
-            title="Audit Bismuth 9 piliers"
-            description="Le framework d'Emmanuel Bismuth (bootcamp 'Optimiser son profil Malt') appliqué automatiquement. Note 0-100, grade A-F, recommandations par pilier."
+            title="Audit SEO 9 piliers"
+            description="Les 9 piliers qui font qu'un profil freelance Malt se positionne (titre SEO, TJM, description orientée client, signaux de preuve...) appliqués automatiquement. Note 0-100, grade A-F, recommandations par pilier."
           />
           <FeatureCard
             icon="📄"
@@ -131,7 +131,7 @@ export default function LandingPage() {
           <Step
             n="3"
             title="Ouvre le dashboard ProfileSEO"
-            description="Score Bismuth, breakdown par pilier, recommandations. Tu peux exporter en MD/CSV/JSON et coller dans ton LLM préféré pour une réécriture."
+            description="Score sur 100, breakdown par pilier, recommandations. Tu peux exporter en MD/CSV/JSON et coller dans ton LLM préféré pour une réécriture."
           />
         </div>
       </section>
@@ -200,12 +200,12 @@ export default function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="px-8 py-8 border-t border-[#f3f4f5] text-center text-xs text-[#9ca3af]">
-        <p>
+      <footer className="px-8 py-10 border-t border-[#f3f4f5] text-center text-xs text-[#9ca3af] max-w-2xl mx-auto">
+        <p className="font-semibold text-[#6b7280]">
           ProfileSEO — Audit SEO open-source pour freelances Malt · MIT
         </p>
-        <p className="mt-1">
-          Un proof-of-pattern par{" "}
+        <p className="mt-3 leading-relaxed">
+          Construit par{" "}
           <a
             href="https://guia.fr"
             className="text-[#b52330] hover:underline"
@@ -214,6 +214,8 @@ export default function LandingPage() {
           >
             Guia
           </a>
+          {" "}— on aide les experts indépendants à passer vraiment à l&apos;IA
+          dans leur métier, sans devenir développeur.
         </p>
       </footer>
     </div>

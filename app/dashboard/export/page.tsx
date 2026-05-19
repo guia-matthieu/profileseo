@@ -8,7 +8,7 @@ import {
   type StoredProfile,
   type StoredStats,
 } from "@/lib/client/storage";
-import { scoreProfile } from "@/lib/scoring/bismuth";
+import { scoreProfile } from "@/lib/scoring/audit";
 import { toMarkdown, toCSV, toJSON } from "@/lib/client/export";
 import { EmptyState } from "@/components/empty-state";
 
@@ -70,7 +70,7 @@ export default function ExportPage() {
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Export</h1>
       <p className="text-sm text-[#6b7280]">
-        Your profile + Bismuth audit + stats, in a format your favorite LLM can read.
+        Your profile + 9-pillar audit + stats, in a format your favorite LLM can read.
         Files are generated in your browser — nothing leaves your machine.
       </p>
 

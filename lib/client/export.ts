@@ -3,7 +3,7 @@
 // and ask for a rewrite. CSV is for spreadsheets. JSON is for developers.
 
 import type { StoredProfile, StoredStats } from "@/lib/client/storage";
-import type { ProfileScore } from "@/lib/scoring/bismuth";
+import type { ProfileScore } from "@/lib/scoring/audit";
 
 const EXPORT_VERSION = "1.0.0";
 
@@ -65,7 +65,7 @@ export function toMarkdown(
     }
   }
 
-  lines.push("## Bismuth 9-Pillar Score");
+  lines.push("## 9-Pillar SEO Score");
   lines.push("");
   lines.push(`**Overall: ${score.overall}/100 — Grade ${score.grade}**`);
   lines.push("");
@@ -129,7 +129,7 @@ export function toCSV(
     sections.push("");
   }
 
-  sections.push("# Bismuth Score");
+  sections.push("# 9-Pillar SEO Score");
   sections.push("pillar_id,pillar_label,score,max_score,manual,signal");
   score.pillars.forEach((p) => {
     sections.push(
