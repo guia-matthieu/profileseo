@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=320">
+  <link rel="stylesheet" href="popup.css">
+  <title>ProfileSEO</title>
+</head>
+<body>
+  <div class="view">
+    <div class="header">
+      <img src="../icons/icon-48.png" alt="ProfileSEO" class="logo">
+      <h1>ProfileSEO</h1>
+      <p class="subtitle">Local-only. No signup, no servers.</p>
+    </div>
+
+    <div class="card">
+      <p class="status" id="status-line">Loading…</p>
+    </div>
+
+    <button id="btn-open-dashboard" class="btn btn-primary btn-full">
+      Open dashboard
+    </button>
+
+    <a href="https://www.malt.fr/dashboard/freelancer/analytics" target="_blank" class="btn btn-outline btn-full">
+      Open Malt analytics
+    </a>
+
+    <details class="settings">
+      <summary>Settings</summary>
+      <div class="settings-body">
+        <div class="setting-row">
+          <label for="toggle-highlight">Highlight keywords on profile</label>
+          <input type="checkbox" id="toggle-highlight" checked>
+        </div>
+        <button id="btn-clear" class="btn btn-danger btn-full">Clear all local data</button>
+      </div>
+    </details>
+
+    <p class="footer-hint">
+      <a href="https://github.com/guia-matthieu/profileseo" target="_blank">Source on GitHub</a>
+      · MIT licensed
+    </p>
+  </div>
+
+  <script src="../lib/config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

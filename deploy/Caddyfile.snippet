@@ -1,0 +1,30 @@
+# Add this block to /etc/caddy/Caddyfile on VPS1 (72.60.89.147).
+# Then: sudo caddy reload --config /etc/caddy/Caddyfile
+
+profileseo.fr, www.profileseo.fr {
+    encode gzip zstd
+
+    root * /var/www/profileseo/current
+    file_server
+
+    # SPA-style fallback: any unknown path serves the closest index.html.
+    # With trailingSlash: true in next.config, Next emits foo/index.html, so
+    # try_files handles directory-style URLs cleanly.
+    try_files {path} {path}/index.html /index.html
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Permissions-Policy "interest-cohort=()"
+        # CSP: site is fully static + Umami beacon only
+        Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://analytics.guia.fr; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://analytics.guia.fr; font-src 'self'; frame-ancestors 'none';"
+    }
+
+    log {
+        output file /var/log/caddy/profileseo.log {
+            roll_size 10mb
+            roll_keep 5
+        }
+    }
+}

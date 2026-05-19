@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "ProfileSEO — Free Malt Profile Audit",
+  "version": "2.0.0",
+  "description": "Free SEO audit + LLM-ready export for your Malt profile. Local-only, no signup, no servers.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://www.malt.fr/*",
+    "https://profileseo.fr/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.malt.fr/dashboard/*"],
+      "js": ["lib/config.js", "content/malt-dashboard.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.malt.fr/profile/*"],
+      "js": ["lib/config.js", "content/malt-profile.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://profileseo.fr/*"],
+      "js": ["content/profileseo-bridge.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
